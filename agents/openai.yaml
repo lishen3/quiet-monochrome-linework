@@ -1,8 +1,8 @@
 interface:
   display_name: "静默黑白线条插画"
-  short_description: "内容优先地设计并质检黑白小猫线条风格小程序 UI"
+  short_description: "以浅灰控件、克制细框设计小程序与 App，支持可交互方案比较和视觉质检"
   brand_color: "#171717"
-  default_prompt: "Use $quiet-monochrome-linework to choose a content-first mobile layout, implement a coherent black-and-white cat linework system, and visually audit the rendered result at target phone sizes."
+  default_prompt: "Use $quiet-monochrome-linework to design content-first Mini Program or uni-app pages with pale-gray controls, restrained frames, and consistent cat linework. Offer an interactive comparison for unresolved layout choices, then implement and visually audit the selected result."
 
 policy:
   allow_implicit_invocation: true

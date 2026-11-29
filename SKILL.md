@@ -1,21 +1,32 @@
 ---
 name: quiet-monochrome-linework
-description: Design, implement, and visually audit WeChat Mini Program UI using an original black-and-white line-illustration system with warm paper, editorial whitespace, literary typography, hand-drawn ink texture, and a coherent cute cat motif system. Also creates matching UI artwork, tab icons, empty states, mood faces, and small functional pictograms. Use for mini-program UI design, redesign, implementation, or visual QA; do not use for photorealistic, colorful, 3D, or dense enterprise interfaces.
+description: Design, implement, and visually audit warm-paper monochrome UI for WeChat Mini Programs and uni-app mobile apps, with light-gray controls, restrained frames, literary type, and hand-drawn cat motifs. Supports interactive layout and control comparisons before uncertain redesigns, plus matching line-art assets. Use for this visual family, not colorful, photorealistic, 3D, or dense enterprise interfaces.
 ---
 
 # Quiet Monochrome Linework
 
-Design a usable WeChat Mini Program interface first, then give it an original quiet black-and-white line-art identity. Preserve the system below across screens and subjects. Visual hierarchy and the user's primary task take priority over decorative illustration.
+Design a usable Mini Program or uni-app mobile interface first, then give it an original quiet black-and-white line-art identity. Preserve the system below across screens and subjects. Visual hierarchy and the user's primary task take priority over decorative illustration.
+
+## UI defaults and precedence
+
+Read [references/controls-and-frames.md](references/controls-and-frames.md) before styling controls or containers. These UI defaults take precedence over the standalone illustration rules below:
+
+- Large buttons, selected tabs, choice chips, send controls, and default avatars use pale gray with dark text. Do not use large ink-black or charcoal fills, white-on-black CTA bars, or dark filled avatars. Black belongs in text, thin strokes, and small illustration details.
+- Use the actual project gray tokens, or `#E9E7E0` surface and `#DEDAD2` pressed surface when no tokens exist. Keep labels readable; do not dim the entire page or encode selection only by gray shade.
+- Prefer open rows, a shared segmented frame, and input baselines. A full frame is deliberate: use it for a writing surface, a modal, or a real grouped control, not around every item or around the whole desktop preview.
+- Compact visual controls retain a 44px / 88rpx hit area. Give writing and conversation content the space saved from oversized headers and action bars.
+- Before a new page family or an uncertain layout change, read [references/interactive-review.md](references/interactive-review.md). Offer a working comparison when the unresolved choice matters; do not force a choice for a small, already specified correction. A selected preview is not an approved source-code change unless the user actually chooses it.
+- For 小日有迹 / Little Days, also read [references/little-days-preferences.md](references/little-days-preferences.md). Recover the latest explicit preference from user messages; do not let old CSS overrides overrule it.
 
 ## Fixed visual system
 
 - Palette: warm paper `#F7F4EC`, ink black `#171717`, charcoal `#494743`, and sparing mist gray `#C9C7C1`. Keep at least 90% of the image within this palette. Do not introduce an accent color unless the user explicitly asks.
 - Line: choose either loose black monoline with visible hand wobble or a flat irregular ink silhouette with white cutout details. Both should feel quick, intentional, and playful—never like polished vector logos or shaded pencil rendering.
-- Tone: use white space, black/white reversal, and line density before gray. Flat black shapes are welcome in the ink-silhouette family; gradients, soft shading, and airbrushed volume are not.
+- Tone: use whitespace, line density, and pale-gray controls for UI. Black/white reversal and flat black silhouettes are options for standalone artwork or small motifs, never a reason to make UI controls dark. Gradients, soft shading, and airbrushed volume are not.
 - Texture: clean matte paper with extremely subtle fiber or grain. Avoid stains, heavy distress, torn-paper collages, watercolor blooms, glossy rendering, and plastic AI smoothness.
 - Mood: intimate, playful, slightly odd, and gently cute. Cuteness comes from elastic body shapes, awkward gestures, round eyes, and ordinary objects—not candy color, glossy mascot polish, or infantile typography.
 
-## Composition invariants
+## Standalone artwork composition (not page layout)
 
 - Reserve roughly 60–75% of the canvas as breathing room.
 - Use one clear focal subject occupying about 25–42% of the frame; two or three tiny supporting marks may create rhythm but must not compete.
@@ -26,7 +37,7 @@ Design a usable WeChat Mini Program interface first, then give it an original qu
 
 ## Typography
 
-Text is optional. If the user provides exact copy, preserve it verbatim and keep it secondary to the drawing.
+For standalone artwork, text is optional and secondary to the drawing; preserve exact copy when provided. UI is different: readable labels and real content are primary, with a restrained Song-style title, readable body text, and short functional action labels. Do not import poster scale, artwork occupancy percentages, or a decorative hero into a working page.
 
 - Main Chinese title: restrained high-contrast Song-style serif or an elegant bookish serif; medium weight, generous tracking, no bubbly or bold display face.
 - Small Chinese note: neat pencil handwriting or quiet Kaiti-like handwriting.
@@ -34,7 +45,7 @@ Text is optional. If the user provides exact copy, preserve it verbatim and keep
 - Use one title plus at most one caption. Align type to an implied editorial grid, usually top-left, bottom-left, or beside the focal subject.
 - Never generate filler text, fake Chinese, watermarks, signatures, brand marks, or illegible decorative lettering. If text accuracy is unreliable, generate a text-free image with intentional space reserved for later typesetting.
 
-## Mini Program UI mode
+## Mini Program and uni-app UI mode
 
 When the deliverable is UI rather than a standalone illustration:
 
@@ -43,11 +54,13 @@ When the deliverable is UI rather than a standalone illustration:
 - State the screen's single primary job. The first viewport must expose that job or its main content; do not place a decorative hero, illustration, slogan, or oversized welcome card ahead of it.
 - Use line illustration as structure: navigation motif, empty state, category mark, divider, small scene, or quiet background anchor. Illustration must not reduce legibility, obscure controls, or consume the working area.
 - Keep the UI mostly warm paper and ink. Use mist gray for disabled or secondary states. If state meaning requires color, use one restrained semantic accent and do not let it become a new palette.
-- For selected tabs, segmented controls, filters, and option chips, avoid large solid-ink fills by default. Prefer ink text and border on a light mist-gray fill; use a slightly darker gray for the pressed state. Do not add a bottom underline when the fill and border already communicate selection.
+- For selected tabs, segmented controls, filters, and option chips, use a light-gray surface and a non-color cue such as an inset edge or selected label. Primary actions follow the same light-gray rule. Do not add a redundant underline when fill and border already identify selection. A screenshot-matched single bottom inset edge is acceptable; do not combine it with a second active underline.
 - In grayscale charts, adjacent categories must remain clearly distinguishable at a glance. Use widely spaced gray values from ink to pale mist, keep legend swatches consistent with the chart, and add a non-color cue when similar tones or small segments could become ambiguous.
 - Reuse a small token set: spacing in `8rpx` steps where practical; body `26–32rpx`; helper text `20–24rpx`; section title `34–44rpx`; minimum interactive height `80rpx`, preferably `88rpx`; rounded corners should come from one compact scale rather than arbitrary values.
 - Prefer flow layout, flex, and grid. Avoid fixed heights for content containing user text or images. Account for long Chinese copy, image lists, keyboard appearance, navigation bars, tab bars, and `env(safe-area-inset-bottom)`.
 - Use `<image>` for local mini-program assets. Never load a local image from `url()` in WXSS. Specify `mode`; use `aspectFit` when the whole asset must remain visible and provide `wx.previewImage` when users need to inspect full photographs.
+- In uni-app, verify the rendered `uni-button` defaults, pseudo-borders, input placeholder contrast, safe areas, keyboard behavior, and font fallback. Prefer semantic class-based overrides in the existing stylesheet; do not accumulate `!important` compatibility layers.
+- When a modal or category sheet is open, hide the page floating action button. A category action should not ask for the same category twice; use text-only subitems when labels suffice.
 - Preserve the existing framework and working behavior. Do not add packages, cloud collections, or features merely to achieve the visual style.
 
 The layout pass comes before illustration generation. First produce a readable content hierarchy with plain boxes and text. Only after the first viewport, long-copy behavior, and frequent actions work may cat artwork be added. If removing the illustrations makes the page clearer, the illustration placement failed.
@@ -98,8 +111,10 @@ Quality is visual-first. A page that compiles but hides the primary content, cli
 
 For standalone artwork, verify the original image invariants above. For Mini Program UI, read [references/mini-program-ui-qa.md](references/mini-program-ui-qa.md) and perform both layers:
 
-1. Run `node scripts/audit_miniprogram_ui.js <project-root>` for deterministic source checks. Treat its output as leads, not proof of rendered quality.
+1. For WXML/WXSS projects, run `node scripts/audit_miniprogram_ui.js <project-root>` for source leads. For uni-app, inspect computed styles and interactive states in a rendered build; a Mini Program-only script returning zero findings is not an App audit. Check for large dark fills, redundant frames, missing pressed states, unreadable placeholders, and a floating button above an open sheet. Static matches are leads, not proof of defects.
 2. Render and inspect the changed journey at representative phone sizes and states. If a simulator or screenshot is unavailable, say so and never claim visual verification from source inspection alone.
+
+For both frameworks, `node scripts/audit_ui_controls.cjs <project-root>` locates dark fills on likely controls, including simple color tokens. It reports source candidates, not painted-area proof or cascade truth; inspect each lead before changing code. It does not measure frame density or replace screenshots.
 
 Fix in-scope failures before delivery. Stop after one clean rendered pass following the last fix; do not iterate endlessly on subjective preferences.
 
